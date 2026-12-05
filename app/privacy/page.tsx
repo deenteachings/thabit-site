@@ -57,7 +57,8 @@ const SERVER_DATA: [string, string, string][] = [
   ["Sign-in sessions, including the IP address and device user agent of each session", "Keeping you signed in securely, and spotting misuse", "Until the session expires, you sign out, or you delete your account"],
   ["Reminder preferences, time zone and language", "Sending your reminders at the right local time", "Until you delete your account"],
   ["Push notification token", "Sending the notifications you turned on", "Until it stops working, you turn notifications off, or you delete your account"],
-  ["Subscription status", "Unlocking Premium", "Until you delete your account"],
+  ["Your \"News and offers\" choice, and when you made it", "Sending notifications about new features, languages and offers only if you switched them on in Settings. It is off until you switch it on, and switching it off stops them", "Until you delete your account"],
+  ["Subscription status", "Unlocking Premium and, only if you switched on \"News and offers\", choosing which offers are sent to you", "Until you delete your account"],
   ["Du'ā Together requests you post", "Showing your request to other Muslims so they can make du'ā for you", "Removed automatically 48 hours after posting, or when you delete your account"],
   ["Reports you make about a du'ā", "Keeping Du'ā Together safe", "30 days after the report is decided (30 days after the du'ā expires if it never is), or when you delete your account"],
   ["People you block", "Keeping Du'ā Together safe", "Until you delete your account"],
@@ -69,7 +70,10 @@ const SERVER_DATA: [string, string, string][] = [
   ["If an account is banned from Du'ā Together: a one-way, keyed fingerprint of its email address and of any Google or Apple sign-in linked to it", "Stopping a ban from being avoided by signing up again. The fingerprint cannot be turned back into the email address and is used for nothing else", "Kept after the account is deleted; removed if the ban is lifted"],
   ["Automatic safety screening of du'ā text", "Stopping harmful posts before anyone sees them", "30 days"],
   ["A record that a du'ā contained crisis language (your account id and the time, not the text)", "Making sure crisis resources are shown", "30 days"],
-  ["Daily message counters", "Applying the daily Sakinah limit", "About 2 days"],
+  ["Messages you write to the Thābit team in \"Write to us\", and the team's replies: the words, when each was sent, the language of your App, and whether you asked to be notified of a reply", "So that the people on our team can read what you wrote and write back", "Until you delete the conversation (in \"Write to us\") or your account, or 12 months after the conversation's last message"],
+  ["A team reply you report: which reply, and the reason you chose", "Reviewing what one of us wrote to you", "With the conversation, as above"],
+  ["A record that a message to the team contained crisis language (your account id and the time, not the text; the message itself is not sent or kept)", "Making sure crisis resources are shown", "30 days"],
+  ["Daily message counters", "Applying the daily Sakinah limit and the daily limit on messages to the team", "About 2 days"],
   ["Your cloud copy, only if you turn it on: sealed documents and voice notes that no one but you can open, and for each one its size and when it last changed", "Keeping your journal and what you choose safe across your phones", "Until you turn it off or delete your account"],
 ];
 
@@ -286,6 +290,44 @@ export default function PrivacyPage() {
               remove content, and accounts, that break our{" "}
               <Link href="/terms">Terms</Link>.
             </p>
+            <h3 id="write-to-us">Writing to the Thābit team</h3>
+            <p>
+              &quot;Write to us&quot; (Settings → Help &amp; Support, or Practices → Mind) lets you send a private message to the people on the Thābit team, who read it and write back in the App, usually within 48 hours. It is separate from Sakinah: no AI reads or writes these messages.
+            </p>
+            <ul>
+              <li>
+                <strong>Who reads them.</strong>{" "}
+                Only members of the Thābit team. On their screen a conversation has no name, no email address and no account id: they see your words, the language of your App, and when you wrote. Please do not put your name, phone number or address in a message unless you want the team to know it.
+              </li>
+              <li>
+                <strong>It is still linked to your account on our server.</strong>{" "}
+                That is how a reply finds you and how deleting your account deletes the conversation. The team&apos;s inbox does not show that link.
+              </li>
+              <li>
+                <strong>Email.</strong>{" "}
+                When you write, our team is emailed that someone is waiting, with no part of your message. If you report a reply, that reply (the team&apos;s words, never yours) is emailed to us.
+              </li>
+              <li>
+                <strong>Notifications.</strong>{" "}
+                A notification about a reply is sent only if you switch it on, and it never contains any part of the reply.
+              </li>
+              <li>
+                <strong>Crisis language.</strong>{" "}
+                If a message contains crisis language, it is not sent to the team or stored. The App shows crisis resources instead, because a reply that can take two days is not the help that moment needs.
+              </li>
+              <li>
+                <strong>Not professional care.</strong>{" "}
+                The team are not therapists, doctors or scholars, and this is not an emergency service.
+              </li>
+              <li>
+                <strong>Deleting it.</strong>{" "}
+                &quot;Delete this conversation&quot; removes every message from our server at once, the team&apos;s replies included.
+              </li>
+              <li>
+                <strong>If we close it.</strong>{" "}
+                If &quot;Write to us&quot; is closed to an account for abuse, we keep a record that it is closed (no messages) until we reopen it or the account is deleted.
+              </li>
+            </ul>
           </Section>
 
           <Section index={2}>
@@ -407,7 +449,8 @@ export default function PrivacyPage() {
                 account&quot; permanently deletes your account and everything
                 our server holds about you (account, sessions, preferences, push
                 tokens, your cloud copy, du&apos;ā requests, reports and blocks,
-                Sakinah reports; only a Du&apos;ā Together ban fingerprint is
+                Sakinah reports, your conversation with the Thābit team; only a
+                Du&apos;ā Together ban fingerprint is
                 kept, as described in section 2), and the usage analytics linked
                 to it, and wipes the App&apos;s data on your phone. If you signed in
                 with Apple, we also ask Apple to revoke Thābit&apos;s access to

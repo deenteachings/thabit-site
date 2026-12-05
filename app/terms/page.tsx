@@ -192,6 +192,27 @@ export default function TermsPage() {
                 accounts 30 a day.
               </li>
             </ul>
+            <h3 id="write-to-us">4a. Writing to the Thābit team</h3>
+            <p>
+              &quot;Write to us&quot; lets you send a private message to the people on the Thābit team, who read it and reply in the App. You acknowledge that:
+            </p>
+            <ul>
+              <li>
+                The replies come from members of our team offering companionship and encouragement as fellow Muslims. They are <strong>not counselors, therapists, doctors or scholars</strong>, and nothing they write is a diagnosis, treatment, medical advice or a religious ruling.
+              </li>
+              <li>
+                We aim to reply within 48 hours. <strong>It is not a live chat and not an emergency service.</strong> A message that contains crisis language is not sent; the App shows crisis resources instead.
+              </li>
+              <li>
+                The team does not see your name or email address. Messages are handled as described in our <Link href="/privacy">Privacy Policy</Link>.
+              </li>
+              <li>
+                You can send a small number of messages a day, report any reply, and delete the conversation at any time.
+              </li>
+              <li>
+                Do not send hateful, harassing, threatening or sexual content, advertising, or anything unlawful. We may close &quot;Write to us&quot; to an account that abuses it.
+              </li>
+            </ul>
           </Section>
 
           <Section index={4}>
@@ -354,7 +375,10 @@ export default function TermsPage() {
               . The App shows crisis resources under &quot;Get Help&quot; but is
               not itself an emergency service. Messages sent to Sakinah or
               posted in Du&apos;ā Together do not reach a human being in real
-              time.
+              time. A message sent to the Thābit team in &quot;Write to
+              us&quot; is read by a person, but not in real time: a reply can
+              take up to 48 hours, and a message containing crisis language is
+              not sent at all.
             </p>
           </Section>
 
